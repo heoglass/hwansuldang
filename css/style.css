@@ -1,0 +1,60 @@
+@import url(//spoqa.github.io/spoqa-han-sans/css/SpoqaHanSansNeo.css);
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Spoqa Han Sans Neo";
+  letter-spacing: -1px;
+}
+
+ul,
+li {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+#section01 {
+  height: 100vh;
+  background-color: #4e4e4e;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#section01 .title {
+  text-align: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 40px;
+}
+#section01 .sub-title {
+  text-align: center;
+  color: #d9ff00;
+  font-weight: 700;
+  font-size: 20px;
+}
+#section02 {
+  height: 100vh;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+#section02 .title {
+  text-align: center;
+  font-size: 18px;
+}
+#section03 {
+  height: 100vh;
+  background-color: #ffd9f2;
+  display: flex;
+  flex-direction: column;
+}
+#section03 .title {
+  text-align: center;
+  font-size: 18px;
+  color: #4e4e4e;
+}
