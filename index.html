@@ -7,27 +7,105 @@
       content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1 minimal-ui"
     />
     <title>환술당</title>
+    <link rel="shortcut icon" href="#" />
     <link rel="stylesheet" href="./css/style.css" />
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   </head>
   <body onload="setTimeout(function() {window.scrollTo(0, 1)}, 100)">
     <div>
+      <header>
+        <img
+          src="./image/hamburger.png"
+          class="hamburgerIcon"
+          alt="햄버거 메뉴"
+        />
+        <img class="logo" src="./image/logo.png" />
+        <div class="gnb-menu">
+          <p>LOGIN</p>
+          <p>MY PAGE</p>
+          <p>관심상품</p>
+          <p>장바구니</p>
+          <p>검색</p>
+        </div>
+      </header>
+      <div id="menuBar">
+        <div class="top-menubar">
+          <div class="menu-item">
+            <p class="menu">SHOP</p>
+            <div class="sub-menu-item">
+              <p class="sub-menu">예포</p>
+              <p class="sub-menu">속포</p>
+              <p class="sub-menu">달포</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <p class="menu">ABOUT</p>
+            <div class="sub-menu-item">
+              <p class="sub-menu">환술당 소개</p>
+              <p class="sub-menu">함께하는 작가 / 브랜드 소개</p>
+            </div>
+          </div>
+          <div class="menu-item">
+            <p class="menu">ARCHIVE</p>
+          </div>
+          <div class="menu-item">
+            <p class="menu">NOTICE</p>
+          </div>
+        </div>
+
+        <div class="bottom-menubar">
+          <div class="menu-item">
+            <p>로그인</p>
+            <p>마이페이지</p>
+            <p>위시리스트</p>
+            <p>장바구니</p>
+          </div>
+
+          <p>고객센터</p>
+        </div>
+      </div>
+
       <section id="section01">
+        <p class="title">자개빛으로 물든 영겁의 바위산 꼭대기,</p>
+        <p class="title">환술사들의 기숙학교, 환술당이 보인다.<br /><br /></p>
+        <p class="title">
+          당신이 기숙사 방을 나서면, 학생들은 저마다의 방식으로 환술을 연습한다.
+        </p>
+        <p class="title">구름 위를 걷거나 날며 주문을 외우고,</p>
+        <p class="title">
+          한복을 입고 현대식 악기를 연주하며 손끝에서 은빛 기운을 흩뿌린다.
+        </p>
+
+        <button id="move-store-btn">
+          <span>구가월 (공예상점) 으로 여행하기</span>
+        </button>
+      </section>
+      <section id="section02">
+        <p class="title">
+          학당 아래 굽이진 길을 따라 내려가다 보면 <br />
+          안개 속에 싸인 9개의 가문이 세운 구가월 마을이 펼쳐진다. <br />
+          <br />
+          마을의 길은 세 갈래로 나뉘며, 각각 예포, 달포, 속포라 불린다. <br />
+          <br />예포는 손의 거리(만들다), <br />
+          달포는 몸의 거리(느끼다), <br />
+          속포는 정신의 거리(탐구하다). <br />
+          <br />나는 어느 길로 향할까?
+        </p>
+
+        <button id="move-store-btn">
+          <span>구가월 (공예상점) 으로 여행하기</span>
+        </button>
+      </section>
+      <section id="section03">
         <p class="title">
           바위산 위의<br />
           환술당
         </p>
-        <p class="sub-title">TILT DOWN(2초)</p>
+        <button id="move-store-btn">
+          <span>구가월 (공예상점) 으로 여행하기</span>
+        </button>
       </section>
-      <section id="section02">
-        <p class="title">
-          환술당 이야기 <br /><br />
-          옛날옛적에 ... 있었는데 ...<br />
-          그곳에는 9개의 마을이 있어,<br />
-          마을에는 환술로 만들어진, 마법의 물건들이 있었다...
-        </p>
-      </section>
-      <section id="section03">기업 제품 사진</section>
+      <section id="section04"></section>
     </div>
     <script type="text/javascript" src="./js/index.js"></script>
   </body>

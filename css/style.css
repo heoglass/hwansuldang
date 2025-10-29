@@ -15,29 +15,126 @@ li {
 a {
   text-decoration: none;
 }
+header {
+  width: 100%;
+  padding: 24px 16px;
+  position: fixed;
+  top: -100%;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* transition: top 1s cubic-bezier(0.25, 0.1, 0.25, 1),
+    opacity 1s cubic-bezier(0.25, 0.1, 0.25, 1); */
+  transition: top 1.2s cubic-bezier(0.33, 0, 0.2, 1),
+    opacity 1.2s cubic-bezier(0.33, 0, 0.2, 1);
+  opacity: 0;
+}
+header.show {
+  top: 0;
+  opacity: 1;
+}
+.hamburgerIcon {
+  width: 30px;
+  height: auto;
+  object-fit: cover;
+  cursor: pointer;
+}
+.logo {
+  width: 80px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.gnb-menu {
+  display: flex;
+  align-items: center;
+  column-gap: 10px;
+  font-size: 14px;
+}
+.gnb-menu p {
+  cursor: pointer;
+}
+
+#menuBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 350px;
+  height: 100vh;
+  background-color: #fff;
+  transform: translateX(-100%);
+  opacity: 0;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+  /* z-index: 900; */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* 보일 때 */
+#menuBar.show {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* 사라질 때 (section04에서 위로 스크롤 시) */
+#menuBar.hide {
+  transform: translateX(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+.top-menubar {
+  padding: 40px 30px 0;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  row-gap: 20px;
+}
+.top-menubar .menu {
+  font-weight: bold;
+  font-size: 30px;
+}
+.top-menubar .sub-menu-item {
+  display: flex;
+  flex-direction: column;
+  row-gap: 10px;
+  margin-top: 10px;
+}
+.top-menubar .sub-menu {
+  font-size: 20px;
+}
+.bottom-menubar {
+  padding: 30px;
+  background-color: #323232;
+  display: flex;
+  flex-direction: column;
+  row-gap: 32px;
+  color: #fff;
+}
+.bottom-menubar .menu-item {
+  display: flex;
+  flex-direction: column;
+  row-gap: 8px;
+}
 
 #section01 {
   height: 100vh;
-  background-color: #4e4e4e;
+  background-color: #bbbab5;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
 }
 #section01 .title {
   text-align: center;
-  color: #fff;
-  font-weight: 700;
-  font-size: 40px;
-}
-#section01 .sub-title {
-  text-align: center;
-  color: #d9ff00;
-  font-weight: 700;
-  font-size: 20px;
+  font-size: 18px;
+  line-height: 30px;
 }
 #section02 {
   height: 100vh;
-  background-color: #fff;
+  background-color: #bbbab5;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -46,15 +143,56 @@ a {
 #section02 .title {
   text-align: center;
   font-size: 18px;
+  line-height: 30px;
 }
 #section03 {
   height: 100vh;
-  background-color: #ffd9f2;
+  background-color: #bbbab5;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 #section03 .title {
   text-align: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 40px;
+}
+#move-store-btn {
+  border: 1px solid #fff;
+  background-color: #ffffff80;
+  padding: 10px 20px;
   font-size: 18px;
+  color: #fff;
+  margin-top: 40px;
+}
+
+/* .title {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1.2s cubic-bezier(0.33, 0, 0.2, 1);
+}
+
+.title.show {
+  opacity: 1;
+  transform: translateY(0);
+} */
+#section04 {
+  height: 100vh;
+  /* background-color: #ffd9f2; */
+  background-image: url("../image/main-background.jpeg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+#section04 .title {
+  text-align: center;
+  font-size: 20px;
   color: #4e4e4e;
+  font-weight: 700;
 }
