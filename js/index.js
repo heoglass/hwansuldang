@@ -63,6 +63,73 @@ $(document).ready(function () {
 
   $(window).on("scroll", checkVisible);
   checkVisible(); // 페이지 진입 시 1회 실행
+
+  const $sections = $(".section-scroll section");
+  const $header = $("header");
+  let currentIndex = 0;
+  let isScrolling = false;
+
+  // 스크롤 이동 함수
+  function scrollToSection(index) {
+    if (index < 0) index = 0;
+    if (index >= $sections.length) index = $sections.length - 1;
+
+    isScrolling = true;
+    const targetOffset = $sections.eq(index).offset().top;
+
+    $("html, body")
+      .stop()
+      .animate(
+        { scrollTop: targetOffset },
+        1000,
+        // "easeInOutCubic",
+        "swing",
+        function () {
+          isScrolling = false;
+          currentIndex = index;
+
+          // header 제어
+          if (currentIndex === 3) {
+            $header.addClass("show");
+          } else {
+            $header.removeClass("show");
+          }
+        }
+      );
+  }
+
+  // 휠 이벤트
+  $(window).on("wheel", function (e) {
+    if (isScrolling) return;
+
+    if (e.originalEvent.deltaY > 0) {
+      scrollToSection(currentIndex + 1);
+    } else {
+      scrollToSection(currentIndex - 1);
+    }
+  });
+
+  // 터치 스와이프 (모바일)
+  let startY = 0;
+  $(window).on("touchstart", function (e) {
+    startY = e.originalEvent.touches[0].clientY;
+  });
+
+  $(window).on("touchend", function (e) {
+    const endY = e.originalEvent.changedTouches[0].clientY;
+    if (isScrolling) return;
+
+    if (startY - endY > 50) {
+      // 아래로 스와이프
+      scrollToSection(currentIndex + 1);
+    } else if (endY - startY > 50) {
+      // 위로 스와이프
+      scrollToSection(currentIndex - 1);
+    }
+  });
+
+  // 초기 위치 (맨 위)
+  $(window).scrollTop(0);
 });
 
 // 🔸 스크롤 방향 감지 함수
